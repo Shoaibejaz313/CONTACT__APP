@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact || app</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+
+    <% if(success_msg.length> 0){ %>
+        <div class="success_msg w-full h-[50px] bg-green-200 flex justify-center items-center p-10 ">
+            <span class="text-2xl text-green-600 font-bold">
+                <%= success_msg %>
+            </span>
+        </div>
+        <% } %>
+        <div class="px-6 py-2 w-full flex justify-between items-center">
+             <a href="/logout" class="decoration-none   ">
+                    <span class="text-[1.2rem] rounded-[5px] px-4 py-2 hover:tracking-[2px] duration-300 font-extrabold bg-red-600 text-white">LogOut</span>
+                </a>
+                <div class="username w-1/4 rounded-[10px] flex flex-col justify-center px-4 py-2 bg-neutral-100 text-black">
+                    <h5 class="text-[1.5rem] font-extrabold hover:tracking-[2px] leading-[12px] duration-300 cursor-pointer"><%= username.firstName%> <span ><%= username.lastName %></span></h5>
+                    <span class="text-[1.2rem] font-bold text-neutral-600"><%= username.email %></span>
+                </div>
+        </div>
+            <main class="w-full min-h-screen bg-white flex   justify-center items-start px-[20px] py-[20px]">
+               
+
+                <div
+                    class="contact-conatiner flex justify-center flex-col items-start px-[50px] py-[30px] bg-neutral-300 rounded-[10px] w-full ">
+                    <div
+                        class="add-contact-btn w-full h-[60px] rounded-[10px] flex justify-between items-center px-[20px] items-center bg-slate-700 ">
+
+                         <div class="first_name">
+                            <span class="text-[1.2rem] font-bold text-white">FirstName</span>
+                        </div>
+                        <div class="last_name">
+                            <span class="text-[1.2rem] font-bold text-white">LastName</span>
+                        </div>
+                        <div class="number">
+                            <span class="text-[1.2rem] font-bold text-white">PhoneNumber</span>
+                        </div>
+                        <a href="/contact" class="decoration-none">
+                            <button
+                                class="w-[200px] py-[8px] hover:bg-green-600 duration-300  rounded-[5px] bg-green-500 text-white text-[1.5rem] font-extrabold cursor-pointer ">Add
+                                +</button>
+                        </a>
+                       
+                    </div>
+                    <div class="conatact-numbers-container w-full mt-6 flex flex-col gap-4">
+
+                        <% numbers.forEach((number,i)=> { %>
+                            <% if(i%2===0){ %>
+                                <div
+                                    class="contact1 w-full cursor-pointer hover:translate-y-[-3px] duration-300 flex justify-between items-center px-4 py-2 bg-neutral-100 rounded-[5px]">
+                                    <div class="first-name">
+                                        <span class="text-[1.2rem] text-black font-bold ">
+                                            <%= number.firstName %>
+                                        </span>
+                                    </div>
+                                    <div class="last-name">
+                                        <span class="text-[1.2rem] text-black font-bold ">
+                                            <%= number.lastName %>
+                                        </span>
+                                    </div>
+                                    <div class="contact-number">
+                                        <span class="text-[1.2rem] text-black font-bold ">
+                                            <%= number.contactNumber %>
+                                        </span>
+                                    </div>
+                                    <div class="btn-containers flex gap-4 ">
+                                        <a href="/delete/<%= number._id %>">
+                                            <button
+                                                class="px-[10px] py-[10px] bg-neutral-200 hover:bg-neutral-300 duration-300 cursor-pointer rounded-full">
+                                                <i class="fa-solid fa-xmark"></i>
+                                            </button>
+                                        </a>
+                                        <a href="/update/<%= number._id %>">
+                                            <button
+                                                class="px-[10px] py-[10px] bg-neutral-200 hover:bg-neutral-300 duration-300 cursor-pointer rounded-full">
+                                                <i class="fa-solid fa-pen-to-square"></i>
+                                            </button>
+                                        </a>
+                                    </div>
+                                </div>
+                                <% }else{ %>
+                                    <div
+                                        class="contact1 w-full cursor-pointer hover:translate-y-[-3px] duration-300 flex justify-between items-center px-4 py-2 bg-slate-800 rounded-[5px]">
+                                        <div class="first-name">
+                                            <span class="text-[1.2rem] text-white font-bold ">
+                                                <%= number.firstName %>
+                                            </span>
+                                        </div>
+                                        <div class="last-name">
+                                            <span class="text-[1.2rem] text-white font-bold ">
+                                                <%= number.lastName %>
+                                            </span>
+                                        </div>
+                                        <div class="contact-number">
+                                            <span class="text-[1.2rem] text-white font-bold ">
+                                                <%= number.contactNumber %>
+                                            </span>
+                                        </div>
+                                        <div class="btn-containers flex gap-4 ">
+                                            <a href="/delete/<%= number._id %>">
+                                                <button
+                                                    class="px-[10px] py-[10px] bg-neutral-200 hover:bg-neutral-300 duration-300 cursor-pointer rounded-full">
+                                                    <i class="fa-solid fa-xmark"></i>
+                                                </button>
+                                            </a>
+                                            <a href="/update/<%= number._id %>">
+                                                <button
+                                                    class="px-[10px] py-[10px] bg-neutral-200 hover:bg-neutral-300 duration-300 cursor-pointer rounded-full">
+                                                    <i class="fa-solid fa-pen-to-square"></i>
+                                                </button>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <% } %>
+                                        <% }) %>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Tailwind CDN -->
+            <script src="https://cdn.tailwindcss.com"></script>
+            <script src="javascripts/home.js"></script>
+</body>
+
+</html>
